@@ -77,6 +77,33 @@ A good blueprint is:
 
 - [Asynchronous Event-Driven Data Indexing Architecture](blueprints/indexer-processor-collector.md) — collector/processor/pre-aggregation architecture for scalable event indexing.
 - [Cross-Industry Context Path Design](blueprints/cross-industry-context-path-design.md) — a method for using practices from distant industries to generate non-obvious AI-assisted ideas.
+- [Fault Isolation & Containment Zones](blueprints/aerospace-fault-isolation.md) — aerospace pattern for physically separating system functions into independent failure domains with dissimilar redundancy, FMEA, and graceful degradation hierarchies.
+- [Mission Assurance Review Lifecycle](blueprints/aerospace-mission-assurance.md) — aerospace pattern for sequential review gates with structurally independent verification, lien tracking, and heritage-novel classification.
+- [Flight Envelope Protection](blueprints/aerospace-envelope-protection.md) — aerospace pattern for embedding hard and soft operational limits into the control layer with control law degradation and sensor voting.
+- [Deletion-First Engineering](blueprints/aerospace-deletion-first.md) — SpaceX 5-step process: question requirements, delete components, simplify, accelerate, automate last.
+- [Design Freeze & Incremental Evolution](blueprints/aerospace-design-freeze.md) — Soviet Soyuz pattern for extreme reliability through frozen core architecture and margin-only evolution over decades.
+- [Massively Parallel Engine-Out Architecture](blueprints/aerospace-engine-out.md) — N1-to-Superheavy lineage: reliability through surplus identical units with designed-in failure tolerance.
+- [Reusability-First Architecture](blueprints/aerospace-reusability-first.md) — SpaceX amortization economics: design for 30+ reuse cycles, accept performance tax, build recovery infrastructure as competitive moat.
+- [Rapid Iterative Hardware Development](blueprints/aerospace-rapid-iteration.md) — SpaceX epistemology: build-test-fail-learn in weeks, not design-review-certify in years.
+- [Vertical Integration as Strategic Architecture](blueprints/aerospace-vertical-integration.md) — SpaceX 85% in-house manufacturing: own the stack to control iteration speed and eliminate vendor boundaries.
+- [The Factory Is The Product](blueprints/aerospace-factory-is-product.md) — engineer the production system with product-grade rigor: bottleneck theory, Giga-casting, design-manufacturing collocation.
+- [Demand-Side Vertical Integration](blueprints/aerospace-demand-flywheel.md) — the Starlink flywheel: build your own biggest customer to guarantee utilization and fund R&D from recurring revenue.
+- [Constraint Reframing](blueprints/aerospace-constraint-reframing.md) — lossless convexification and the hoverslam: solve impossible problems by reformulating the constraint, not fighting it.
+- [Platform Moat Through Developer Ecosystem](blueprints/nvidia-platform-moat.md) — NVIDIA CUDA: the software lock-in that made hardware switching an engineering project, not a procurement decision.
+- [Hardware-Software Co-Design](blueprints/nvidia-hw-sw-codesign.md) — NVIDIA full-stack: small per-layer advantages compound multiplicatively across co-designed layers (1.3^7 ≈ 6x).
+- [Paradigm Bet](blueprints/nvidia-paradigm-bet.md) — NVIDIA CUDA origin: recognizing a domain-constrained technology is actually general-purpose, and investing before the market validates.
+- [The Memory Wall](blueprints/nvidia-memory-wall.md) — the real bottleneck is data movement, not computation: roofline model, FlashAttention locality, and memory hierarchy design.
+- [Latency-Throughput Inversion](blueprints/nvidia-latency-throughput.md) — 16,000 simple cores > 16 complex cores: trade individual operation speed for collective throughput through batching and parallelism.
+- [Information Topology](blueprints/nvidia-information-topology.md) — Jensen's 60 direct reports, no 1:1s, T5T emails: org design as GPU shared-memory broadcast architecture.
+- [The Hidden Tax of Heterogeneity](blueprints/nvidia-heterogeneity-tax.md) — warp divergence: in parallel systems, variation destroys efficiency because both branches execute and the straggler determines batch speed.
+- [Burning Generality for Speed](blueprints/nvidia-burn-generality.md) — Tensor Core thesis: when one operation is 90% of the workload, dedicate fixed-function resources exclusively to it (Amdahl's Law).
+- [Scaling Law as Demand Guarantee](blueprints/nvidia-scaling-law-demand.md) — neural scaling laws create mathematically provable unbounded demand; invest into the law, not the forecast.
+- [The Walled Garden as Quality Guarantee](blueprints/apple-walled-garden.md) — Apple's closed ecosystem: control every touchpoint to eliminate fragmentation, malware, and seam-level quality degradation.
+- [The Discipline of Omission](blueprints/apple-discipline-of-omission.md) — Jobs killed 70% of Apple's product line: focus is achieved by saying no, not by saying yes.
+- [Superlinear Switching Costs Through Device Graph Integration](blueprints/apple-device-graph.md) — Handoff, AirDrop, Continuity: each Apple device makes every other more valuable, O(n²) switching costs.
+- [Constraint as Forcing Function](blueprints/apple-constraint-forcing.md) — Apple privacy: on-device processing forced Neural Engine, Core ML, Secure Enclave — architecturally superior to the unconstrained cloud path.
+- [The Taste Layer](blueprints/apple-taste-layer.md) — the 1000 micro-decisions (animation curves, haptic response, corner radii) that cannot be spec-sheeted or reverse-engineered; emerges from culture, not specifications.
+- [Manufacturing Process as Design Language](blueprints/apple-process-as-design.md) — CNC unibody: the machining process IS the design, not just how you make it. Process mastery creates an exclusive design vocabulary.
 
 ## Adding a new blueprint
 
