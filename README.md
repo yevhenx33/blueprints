@@ -1,0 +1,86 @@
+# Blueprints
+
+This repository stores **best-practice blueprints**: reusable, opinionated patterns that can be injected into future AI-assisted design sessions to escape the "average safe answer" and reach more original solutions.
+
+The goal is not to collect generic advice. Each blueprint should preserve a proven approach from a domain, industry, craft, or operating model so it can be deliberately used as a **context path** when solving unrelated problems.
+
+## Why this exists
+
+Large language models are excellent at producing reliable, familiar solutions. That makes them useful, but it can also pull strategy, architecture, product, and research work toward mean-reversion: the most common pattern wins.
+
+This repo counteracts that by keeping a library of high-signal patterns such as:
+
+- aerospace fault isolation
+- financial risk controls
+- hospital triage and escalation
+- manufacturing poka-yoke mistake-proofing
+- military after-action reviews
+- marketplace liquidity playbooks
+- scientific peer review and replication
+- software architecture reference designs
+- urban planning resilience principles
+
+When a future task needs bolder thinking, pull one or more blueprints into the prompt and ask the model to reason through the problem using those lenses.
+
+## What counts as a blueprint
+
+A blueprint is a structured pattern that captures:
+
+1. **The problem shape** it solves.
+2. **The underlying principles** that make it work.
+3. **The operating model**: roles, flow, decision points, controls, and feedback loops.
+4. **Failure modes** and mitigations.
+5. **Transfer rules**: where it can be applied outside its original domain.
+6. **Anti-patterns**: where the pattern becomes harmful or over-engineered.
+7. **Prompt triggers**: compact phrases that can activate the context path in future AI work.
+
+## Repository layout
+
+```text
+blueprints/
+  *.md                    Deep-dive best-practice blueprints
+patterns/
+  *.md                    Smaller reusable cross-industry patterns
+adr/
+  *.md                    Architecture/organizational decisions about this repo
+templates/
+  blueprint-template.md   Canonical format for new blueprints
+```
+
+## How to use a blueprint with an LLM
+
+1. Pick one to three blueprints that are intentionally different from the target problem.
+2. Paste the relevant sections into the model context.
+3. Ask the model to map principles first, not copy surface details.
+4. Force contrast: ask what the blueprint would recommend that the default industry answer would avoid.
+5. Ask for risks, failure modes, and a safe-to-try first experiment.
+
+Example prompt:
+
+```text
+Use the attached aerospace fault-isolation and hospital triage blueprints as thinking lenses.
+Do not copy their surface implementation details. Extract the control principles and apply them to our SaaS onboarding problem.
+Give me three bold designs, explain what is non-obvious about each, and list the failure modes.
+```
+
+## Blueprint quality bar
+
+A good blueprint is:
+
+- **Specific**: includes concrete mechanisms, not inspirational slogans.
+- **Portable**: explains how the principle transfers across domains.
+- **Operational**: describes how to run it, measure it, and recover from failure.
+- **Opinionated**: names trade-offs and when not to use it.
+- **Promptable**: contains concise trigger phrases that can be reused later.
+
+## Current blueprints
+
+- [Asynchronous Event-Driven Data Indexing Architecture](blueprints/indexer-processor-collector.md) — collector/processor/pre-aggregation architecture for scalable event indexing.
+- [Cross-Industry Context Path Design](blueprints/cross-industry-context-path-design.md) — a method for using practices from distant industries to generate non-obvious AI-assisted ideas.
+
+## Adding a new blueprint
+
+1. Copy `templates/blueprint-template.md`.
+2. Name the file with a short kebab-case title under `blueprints/`.
+3. Fill every required section, especially transfer rules and anti-patterns.
+4. Add the blueprint to the index in this README.
