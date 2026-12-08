@@ -75,6 +75,7 @@ A good blueprint is:
 
 ## Current blueprints
 
+- [Finding the Limiting Constraint](blueprints/finding-the-limiting-constraint.md) — distinguish competing causes of delay, estimate recoverable time, and test the complete outcome. The OpenKernel serving winners provide the worked example.
 - [Asynchronous Event-Driven Data Indexing Architecture](blueprints/indexer-processor-collector.md) — collector/processor/pre-aggregation architecture for scalable event indexing.
 - [Cross-Industry Context Path Design](blueprints/cross-industry-context-path-design.md) — a method for using practices from distant industries to generate non-obvious AI-assisted ideas.
 - [Fault Isolation & Containment Zones](blueprints/aerospace-fault-isolation.md) — aerospace pattern for physically separating system functions into independent failure domains with dissimilar redundancy, FMEA, and graceful degradation hierarchies.
