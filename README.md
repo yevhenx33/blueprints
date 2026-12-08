@@ -63,6 +63,11 @@ Do not copy their surface implementation details. Extract the control principles
 Give me three bold designs, explain what is non-obvious about each, and list the failure modes.
 ```
 
+If your Codex setup includes the `blueprint-methods` skill, it can help find
+relevant blueprints and draft updates. Apply changes to the library only when
+the task authorizes edits. During a read-only review, report proposed updates
+in your findings.
+
 ## Blueprint quality bar
 
 A good blueprint is:
