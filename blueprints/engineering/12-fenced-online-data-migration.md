@@ -398,8 +398,7 @@ receipt from logical credit funding rather than inferring an unfenced cross-type
 transfer. A launched publishing job or a submitted/prepared/disbursed lifecycle
 is not proof of an atomic, current, duplicate-safe consumer result. Test missing,
 partial, stale and corrected generations at the declared boundary before cutover.
-Both bodies were read; figures, schemas, idempotency/multisettlement details and
-implementation evidence remain pending. No tax decision, cash/credit movement,
+Rechecking the published accounts confirms Shopify’s rule-boundary examples and Stripe’s platform-level logical-to-real transfer rejection. Stripe describes a three-stage ledger lifecycle, but the public account leaves the settlement transaction boundary, idempotency identity and multi-settlement recovery ordering unspecified. These require the owning schema and implementation or direct recovery evidence before anyone can claim atomicity or duplicate safety. No tax decision, cash/credit movement,
 ledger write, job, account or production change occurred.
 
 ### Build migration: compare deliverable artifacts and retain the release path

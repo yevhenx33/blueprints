@@ -2750,9 +2750,7 @@ masks and renormalizes the operation and propagates an updated validity mask.
 rather than replacing missing input with a normal-looking number and trying
 to recover its meaning later. Define what an entirely invalid window returns,
 how coverage changes through each stage, and which consumer may accept it.
-A valid zero and an absent measurement require different evidence. The full
-paper remains unread, so its formulas, edge cases and reported gains are not
-established by this abstract or reproduced locally.
+A valid zero and an absent measurement require different evidence. Equations 1–2 in the [full paper](https://arxiv.org/html/1804.07723) scale the masked convolution by window size divided by the valid count. An all-invalid window emits a zero value with a zero mask. A window with any valid input produces a valid output for the next layer. That propagated mask records computability from earlier valid inputs. Original observation provenance needs its own record. The published image-inpainting results remain specific to the paper’s evaluation.
 
 ### Source evidence: attach assurance to its state, scope and period
 
@@ -3329,8 +3327,7 @@ to each input before alignment. Equal array shapes do not make observations
 interchangeable or future values knowable. Fit derived attributes and
 normalization only within the permitted historical boundary. Verify residual
 paths, normalization axes and ordering, and output meaning after composition.
-The paper's inconsistent dimension/operator notation needs resolution before
-implementation; its feature pipeline was not inspected for leakage.
+The [published basic loader](https://github.com/google-research/google-research/blob/master/tsmixer/tsmixer_basic/data_loader.py) fits its scaler on training rows only. Validation and test splits borrow preceding input context, while their label windows start in the respective evaluation splits. This check covers the basic loader and assumes the CSV rows arrive in chronological order. The paper’s extended M5 covariate pipeline and its availability boundaries remain unverified. Resolve the inconsistent dimension and operator notation against the intended model before implementing that variant.
 
 ### Source evidence: derive costs from dimensions, then measure useful output
 

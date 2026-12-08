@@ -396,8 +396,7 @@ incidents. No attack, payload download or protected-site interaction was perform
 ### A statistical label does not define a decision contract
 
 Spotify's [Bayesian A/B testing discussion](https://engineering.atspotify.com/2026/9/why-spotify-is-not-using-bayesian-a-b-testing)
-and all five static figures were read. Its cited papers and platform manuals
-remain unread; formal claims have not been independently checked against them.
+and all five static figures were read. The [underlying paper](https://arxiv.org/html/2608.12949) confirms that the comparisons use specified priors, stopping rules and simulated effect populations. Its flat-prior equivalence concerns the posterior-threshold rule under the stated model. Its regret comparison depends on the assumed launch costs. Platform manuals and calibration on the proposed deployment population remain open.
 The article describes how prior, likelihood, stopping rule and decision loss
 jointly determine behavior. Posterior coherence alone does not establish
 frequentist error control, calibrated discovery rates or a useful launch rule.

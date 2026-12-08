@@ -1430,9 +1430,7 @@ The directly cited [llama-ssp README](https://github.com/dust-tt/llama-ssp) body
 four literals and tables were read; its integral animation remains unread.
 Draft-and-verify decoding needs the actual acceptance/correction rule and
 tokenizer identity to preserve the target distribution. Equal vocabulary size
-alone is insufficient. The cited proof and implementation were not inspected;
-similar multiplication scores and overlapping Wald intervals do not prove
-equivalence. Include draft memory/compute, acceptance rate and target verification
+alone is insufficient. [Leviathan et al., §2.3](https://proceedings.mlr.press/v202/leviathan23a/leviathan23a.pdf), recover target mass by combining accepted draft mass with a correction drawn from the normalized positive target-minus-draft residual. The [example code](https://github.com/dust-tt/llama-ssp/blob/main/lssp/ssp.py) follows this structure on its single-sequence path and uses row-zero indexing with an explicit batch-size caveat. Check actual token-ID correspondence and runtime sampling settings before transferring the guarantee. The code review leaves batched behavior and numerical parity open. Include draft memory/compute, acceptance rate and target verification
 cost. The README's older quantized comparison includes a slowdown, and its
 65B evaluation is TBD. No weights, packages, repository implementation or
 generated commands were executed.
