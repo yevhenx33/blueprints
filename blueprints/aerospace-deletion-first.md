@@ -163,6 +163,65 @@ The SpaceX 5-step engineering process, formalized across the Falcon 9 and Starsh
 
 ---
 
+
+### Software evidence: removing a pass-through service
+
+LinkedIn's [2020 identity-service merger](https://www.linkedin.com/blog/engineering/optimization/reducing-latency-and-cost-for-identity-services)
+provides a concrete software case. The complete captured article text and six
+technical figures were read; its directly cited technical material remains
+pending. The identity data service mostly passed reads and writes through to
+Espresso, performed limited validation and served only the midtier. The team
+found that the datastore owned most scaling challenges. A separate fleet,
+network hop and evolving internal API therefore imposed costs without the
+assumed independent value. This is a bounded finding about that service;
+it does not establish that microservices generally should be merged.
+
+The team first embedded the existing REST service code as a local library,
+keeping the midtier's public API unchanged. That preserved a cheaper path to
+validate the design before cleaning the abstraction. They ramped within one
+datacenter at a time, retained a fast routing rollback, retired the old hosts,
+then removed the REST exposure classes. The temporary adapter was a migration
+step with a removal condition, not a second permanent system.
+
+Their source experiment compared copied read-only traffic using Dark Canary.
+Reported improvements were 14% at p50, 6.9% at p90 and 9.6% at p99; p90 values
+were 26.67 ms and 24.84 ms. They reported lower allocation and decommissioned
+capacity exceeding 12,000 cores and 13,000 GB of memory. Those are historical
+source results, not a locally reproduced experiment or a savings forecast.
+The canary diagram shares the Espresso datastore between paths. Copying reads
+can still consume shared capacity; do not transfer the article's no-impact
+claim without bounding destination load. Cropped graph axes and redacted
+series labels do not support invented finer measurements.
+
+A proposed transfer has five explicit checks:
+
+1. Map every caller and obligation at the proposed deletion boundary. Retain
+   validation, authorization, ordering, errors, resource isolation and recovery
+   even if their former deployment boundary disappears. An unchanged API
+   signature alone does not prove equivalent behavior.
+2. Keep the current implementation available while testing an in-process
+   path. Freeze inputs, versions, resource ceilings and an independent expected
+   result. Include rejected, missing and invalid requests, dependency failure
+   and concurrent updates, rather than comparing only successful latency.
+3. Replay bounded read traffic where permitted. Verify that reads have no
+   hidden side effects and budget shared datastore load. Do not duplicate
+   production writes for parity without an isolated effect boundary and
+   explicit authority. Source behavior must not imply permission locally.
+4. Ramp only after correctness and required consumers pass. Retain the old
+   route, artifact and required state until the agreed rollback boundary.
+   Moving validation into a neighbor can enlarge its failure domain and
+   change deployment coupling; measure those costs as well as the removed hop.
+5. Retire the old fleet only when its caller census, rollback requirement and
+   retained recovery coverage permit it. Remove the temporary wrapper and
+   obsolete configuration after cutover. A flag at zero does not prove that
+   the old hosts, credentials or duplicate processing costs are gone.
+
+Requirement questioning proposes a change; it does not waive an accepted
+outcome. A missing owner, low usage or a cheaper implementation grants no
+permission to discard required freshness, delivery, safety or recovery. Any
+such revision needs explicit agreement before the dependent deletion. This
+qualification also applies to the illustrative applications below.
+
 ## 6. Transfer Map
 
 | Source-domain element | Abstract principle | Transfer target examples |

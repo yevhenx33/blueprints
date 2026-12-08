@@ -1,6 +1,11 @@
 # Precomputed Snapshot Materialization
 
-> A pattern where the indexer computes a full JSON snapshot at write-time, so every API read is a single-row SELECT with zero computation.
+> Compute a bounded response snapshot on the write path so reads avoid repeated domain aggregation, while exposing the source cut and publication state.
+
+The code below is an illustrative historical sketch, not a production account
+contract. Its default zeros, fallback values and floating-point examples do not
+establish source availability, complete history, financial correctness or a
+verified implementation.
 
 ---
 
@@ -13,7 +18,7 @@ Real-time dashboards need to display derived metrics: health factors, funding ra
 3. Cross-referencing configuration tables for parameters
 4. Applying domain-specific math (annualization, weighted averages)
 
-This turns every dashboard refresh into a multi-join, multi-scan query that degrades with data volume. The Precomputed Snapshot pattern moves all aggregation to the write path, making reads O(1).
+This turns every dashboard refresh into a multi-join, multi-scan query that degrades with data volume. The Precomputed Snapshot pattern moves repeated aggregation to the write path. A bounded snapshot and indexed lookup can bound read work; an unbounded JSON payload or sub-entity list cannot be described as constant-cost serving.
 
 ---
 
@@ -56,7 +61,7 @@ This turns every dashboard refresh into a multi-join, multi-scan query that degr
 │  FROM entities                           │
 │  WHERE entity_id = $1                    │
 │                                          │
-│  → Zero computation, single row          │
+│  → No repeated aggregation on read      │
 │  → JSON already shaped for response      │
 └─────────────────────────────────────────┘
 ```
@@ -195,7 +200,7 @@ async def get_latest(entity_id: str):
     return json.loads(row["snapshot"])
 ```
 
-**Performance:** Single row, single column, zero computation. Response time is independent of data volume.
+**Performance boundary:** One row avoids recomputing its domain aggregates. Lookup, I/O, JSON decoding and response transfer still cost work. Bound payload size and measure latency at the consumer; this example does not prove response time independent of all data volume.
 
 ---
 
@@ -204,14 +209,65 @@ async def get_latest(entity_id: str):
 ### Why JSONB, Not Separate Columns?
 
 1. **Schema evolution without migration.** Adding a new derived metric means updating the materialization function — no `ALTER TABLE` needed.
-2. **Atomic read.** The entire snapshot is consistent because it's built in a single transaction.
+2. **Atomic publication.** Publish one snapshot only after its inputs share the required source cut and concurrent materializers have a defined owner/order. A transaction alone does not prove that separately read inputs used one consistent version.
 3. **Frontend contract.** The JSON shape IS the API response shape. No intermediate serialization layer.
 
 ### Why Write-Path, Not Read-Path Cache?
 
-1. **Consistency.** The snapshot is always consistent with the latest indexed block because it's materialized in the same transaction.
-2. **No cache invalidation.** There's no TTL to tune, no stale reads, no thundering herd on cache miss.
-3. **Observability.** The `blockNumber` inside the snapshot tells you exactly how fresh the data is.
+1. **Consistency at a cut.** Materializing with the owning write can preserve an indexed version when input isolation, ordering and publication are enforced. It does not prove the indexer has caught up with the source.
+2. **A different refresh obligation.** Serving the owned snapshot can remove a separate read-through cache. Time windows, quiet periods, source corrections, reorgs and failed publication still need explicit refresh/recovery behavior.
+3. **Observability.** The snapshot's block identity and timestamp describe its cut. Compare them with the required canonical source and consumer freshness contract; a block number alone is insufficient.
+
+### Distinguish durable materialization from a disposable cache
+
+Shopify's [Shop app caching account](https://shopify.engineering/shop-app-custom-caching-solution),
+read with all three diagrams, describes a mutable feed cache beside an
+authoritative database. Writers mark the user's cache invalid before a database
+write, update its contents afterward and use a pending-write count to keep
+overlapping updates from prematurely marking it valid. A short-expiry marker is
+used when deciding whether an abandoned count can be recovered. The source
+reports about 15% less database load and 20% lower overall GraphQL latency after
+a write-only rollout and then database/cache shadow comparisons.
+
+Those observations do not establish a universal never-stale guarantee. The
+article does not specify the bound or fence that prevents a paused writer from
+outliving the expiry marker and committing after a rewarm. Expiry establishes
+elapsed time, not the writer's inability to make another accepted mutation.
+Counter initialization/eviction, failed decrements, an interrupted fill and
+concurrent recovery also need an explicit contract before copying this protocol.
+
+The directly cited [IdentityCache README](https://github.com/Shopify/identity_cache),
+read completely as an entry document, explicitly accepts lost invalidations and
+restricts use to places where inconsistency is tolerated. It names crashes
+between commit and invalidation, network failures, cache flushes interrupting
+invalidation, and namespace rollouts as failure cases. It also warns against
+using a cached value as the basis of a database transaction. Neither the Shop
+article nor this README proves that arbitrary cache reads can own financial
+facts. No entire repository was inspected.
+
+**Proposed transfer:** choose whether a stored value is an owned materialized
+fact or a disposable acceleration copy. Preserve that choice through its write
+path and API. A disposable copy needs source identity/version, bounded retention,
+eligibility for serving and a fallback to the owner. An owned materialization
+needs durable replay inputs, completeness checks and an ordered publication cut.
+Do not silently switch from one to the other on an error or a timeout.
+
+For overlapping writes, name the record, write attempt, source generation and
+current publication owner. Before rewarming or releasing a validity gate, prove
+that older writes have settled or cannot publish into the new generation. Keep
+an unknown writer or unavailable validity record explicit. If such proof is
+absent, fall back to the authoritative read or report unavailable rather than
+promoting the cache because its timer expired.
+
+Compare equivalent versions during shadowing. A live database value sampled
+after a cache read can change legitimately in between; equal counts or a quiet
+dashboard do not prove identity/content/order parity. Exercise an interruption
+before commit, after commit, before cache publication and during recovery; also
+pause a writer past the proposed expiry. Record missed comparisons, stale
+responses, fallback load, write amplification, cache bytes and consumer latency.
+Fail the transfer if an accepted old write can invalidate a supposedly current
+published snapshot. No cache protocol, ORM integration or runtime was changed
+or independently benchmarked here.
 
 ### Price Change Guard
 
@@ -247,14 +303,14 @@ if price <= 0:
     price = load_deployment_config().get("initial_price", 0)
 ```
 
-**Why:** Genesis deployments or system restarts may not have a price event yet. The fallback chain keeps the snapshot informative rather than showing zeros.
+**Boundary:** A historical or configured fallback may be displayed only with its actual provenance and availability state. It does not become a current price, complete history or a measured zero because the primary source is missing. The illustrative snippet above does not encode those required distinctions.
 
 ---
 
 ## Invariants
 
-1. **Materialization runs inside the same DB transaction as event processing.** The snapshot is never stale relative to indexed events.
-2. **The snapshot is the API response.** No transformation between storage and serving.
+1. **Materialization shares the owning event cut and publication order.** The transaction must preserve input consistency and exclude late publication by an older materializer; source freshness remains a separate check.
+2. **The snapshot has a versioned serving shape.** Avoid repeated domain aggregation; any presentation formatter remains a separately checked consumer.
 3. **Zero-activity entities show flat metrics.** No phantom changes from external price feeds.
 4. **The fallback chain has a deterministic priority.** Latest state > historical > deployment config.
 5. **All float values are rounded at write time.** The API never returns arbitrary precision.
@@ -267,7 +323,7 @@ if price <= 0:
 - Real-time dashboards with expensive derived metrics
 - Systems where read QPS >> write QPS (10:1 or more)
 - Entities with sub-entity aggregation (accounts, positions, allocations)
-- APIs that must serve sub-100ms responses regardless of data volume
+- APIs with measured latency targets and bounded response payloads
 
 ❌ **Not appropriate for:**
 - Systems where every query has unique filter criteria (use materialized views)

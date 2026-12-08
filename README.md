@@ -76,6 +76,20 @@ A good blueprint is:
 ## Current blueprints
 
 - [Finding the Limiting Constraint](blueprints/finding-the-limiting-constraint.md) — distinguish competing causes of delay, estimate recoverable time, and test the complete outcome. The OpenKernel serving winners provide the worked example.
+- [Rust Collaboration and Security Gates](blueprints/engineering/22-rust-collaboration-and-security-gates.md) — coordinate owned Rust changes through current approvals, combined-candidate CI, independent checks, isolated privileges, and separately authorized releases.
+- [Committed Writer Eligibility](blueprints/engineering/21-committed-writer-eligibility.md) — separate write, election, recovery and read witnesses; persist changes to eligible writers with direction-specific ordering and explicit failure assumptions.
+- [Requested Fields With Stable Meaning](blueprints/engineering/20-requested-fields-stable-meaning.md) — delete unnecessary structured generation while independently verifying field compliance, semantic invariance, accuracy, coverage and delivery cost.
+- [Directional Connection Lifecycle](blueprints/engineering/19-directional-connection-lifecycle.md) — separate receive EOF, write state, protocol completion, pool reuse and cleanup while preserving ambiguous effects.
+- [Server-Owned Presentation Contract](blueprints/engineering/18-server-owned-presentation-contract.md) — share presentation decisions across clients through bounded templates while preserving source identity, compatibility, authorization and unavailable states.
+- [Progress-Aware Autoscaling](blueprints/engineering/16-progress-aware-autoscaling.md) — distinguish useful output from retry-driven load and bound scaling against worker readiness, downstream capacity and recovery coverage.
+- [Key-Scoped Data Lifecycle](blueprints/engineering/17-key-scoped-data-lifecycle.md) — control distributed encrypted data through scoped keys while verifying cached access, revocation and restored state.
+- [Trajectory-Informed Retrieval](blueprints/engineering/15-trajectory-informed-retrieval.md) — learn evidence rankings from completed task traces while preserving exact lookup, source identity and independent task-level evaluation.
+- [Intent, Attempts and Observed Effects](blueprints/engineering/14-intent-attempt-and-effect-reconciliation.md) — preserve business intent across retries, reconcile uncertain effects at their owner and verify the required consumer outcome.
+- [Virtual Time Driven by Events](blueprints/engineering/13-event-driven-virtual-time.md) — advance isolated test clocks through state-derived events while preserving ordering, bounded work, effect settlement and recovery.
+- [Fenced Online Data Migration](blueprints/engineering/12-fenced-online-data-migration.md) — separate snapshot parity, mutation replay, storage-enforced write authority, routing and recovery before retiring a live partition.
+- [Composition Coverage Before Optimization](blueprints/composition-coverage-before-optimization.md) — distinguish missing constructions, parameter recovery, candidate retention, and final verification through bounded composition audits and controlled parameter revelation.
+- [Atomic Inversion Brutalism](blueprints/cross-industry-atomic-inversion-brutalism.md) — cross-industry method for atomic mapping, mechanism inversion, direct structural implementation, and frozen-oracle verification.
+- [Repeated-Region Efficiency](blueprints/openai-repeated-region-efficiency.md) — OpenAI GPT-5.6 pattern for optimizing multiplied costs across inference and agent loops through reuse, deferral, workload-aware tuning, speculation with verification, and system-level measurement.
 - [Asynchronous Event-Driven Data Indexing Architecture](blueprints/indexer-processor-collector.md) — collector/processor/pre-aggregation architecture for scalable event indexing.
 - [Cross-Industry Context Path Design](blueprints/cross-industry-context-path-design.md) — a method for using practices from distant industries to generate non-obvious AI-assisted ideas.
 - [Fault Isolation & Containment Zones](blueprints/aerospace-fault-isolation.md) — aerospace pattern for physically separating system functions into independent failure domains with dissimilar redundancy, FMEA, and graceful degradation hierarchies.
@@ -98,7 +112,8 @@ A good blueprint is:
 - [Information Topology](blueprints/nvidia-information-topology.md) — Jensen's 60 direct reports, no 1:1s, T5T emails: org design as GPU shared-memory broadcast architecture.
 - [The Hidden Tax of Heterogeneity](blueprints/nvidia-heterogeneity-tax.md) — warp divergence: in parallel systems, variation destroys efficiency because both branches execute and the straggler determines batch speed.
 - [Burning Generality for Speed](blueprints/nvidia-burn-generality.md) — Tensor Core thesis: when one operation is 90% of the workload, dedicate fixed-function resources exclusively to it (Amdahl's Law).
-- [Scaling Law as Demand Guarantee](blueprints/nvidia-scaling-law-demand.md) — neural scaling laws create mathematically provable unbounded demand; invest into the law, not the forecast.
+- [Conditional Scaling and Resource Planning](blueprints/nvidia-scaling-law-demand.md) — keep quality, independent cases, approximation error and delivered cost explicit when testing the next resource allocation.
+- [Experience-Backward Product Design](blueprints/apple-experience-backward-product-design.md) — define the intended human experience first, then derive the smallest coherent product, technology, and operating model that can deliver it end to end.
 - [The Walled Garden as Quality Guarantee](blueprints/apple-walled-garden.md) — Apple's closed ecosystem: control every touchpoint to eliminate fragmentation, malware, and seam-level quality degradation.
 - [The Discipline of Omission](blueprints/apple-discipline-of-omission.md) — Jobs killed 70% of Apple's product line: focus is achieved by saying no, not by saying yes.
 - [Superlinear Switching Costs Through Device Graph Integration](blueprints/apple-device-graph.md) — Handoff, AirDrop, Continuity: each Apple device makes every other more valuable, O(n²) switching costs.
